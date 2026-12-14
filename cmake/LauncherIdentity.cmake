@@ -16,7 +16,6 @@ set(ABC_LAUNCHER_PROCESS_NAMES
     "NTEGlobalUpdate.exe"
     "NTEGlobalErrRep.exe"
 )
-set(ABC_LAUNCHER_PROCESS_NAMES_INITIALIZER "L\"NTELauncher.exe\", L\"NTEGame.exe\", L\"NTEBrowser.exe\", L\"NTEWebBooster.exe\", L\"NTEUpdate.exe\", L\"NTEErrRep.exe\", L\"NTEGlobalLauncher.exe\", L\"NTEGlobalGame.exe\", L\"NTEGlobalBrowser.exe\", L\"NTEGlobalWebBooster.exe\", L\"NTEGlobalUpdate.exe\", L\"NTEGlobalErrRep.exe\"")
 set(ABC_RELEASE_REPOSITORY "AnomalyNTE/Anomaly")
 set(ABC_RELEASE_QUARK_URL "https://pan.quark.cn/s/81a25f50de52?pwd=gGdV")
 set(ABC_RELEASE_BAIDU_URL "https://pan.baidu.com/s/1x5PpiYT8GM2z0_axmcAJ9w?pwd=hfs5")
