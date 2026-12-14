@@ -1195,6 +1195,7 @@ void StopPakMods(const std::shared_ptr<CoreContext>& context) noexcept {
     if (runtime) static_cast<void>(anomaly::ProcessAdapterServices().Revoke(ANOMALY_MODS_SERVICE_V1_ID, runtime->Service()));
     if (runtime == nullptr) return;
     runtime->Stop();
+    anomaly::RemoveUe5PakSignatureVerificationBypass();
     // The Core remains resident. Engine reads queued before Unmount may still need the cache
     // routing hook; Stop drains and detaches its session-owned reporting sink instead.
 }
