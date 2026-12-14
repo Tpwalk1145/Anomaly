@@ -1,24 +1,18 @@
 #pragma once
 
 #include <abc/launcher/release_update.hpp>
+#include <abc/launcher_config.hpp>
 #include <array>
 
 namespace anomaly::launcher {
-// The repository that publishes this launcher, and the asset its runtime ZIP is published as.
-// Both are release data rather than translation: a translated repository name would point at a
-// release that does not exist.
-inline constexpr std::string_view kReleaseRepository{"AnomalyNTE/Anomaly"};
-inline constexpr std::string_view kReleasePageUrl{
-    "https://github.com/AnomalyNTE/Anomaly/releases/latest"};
-inline constexpr std::string_view kReleaseRuntimeAssetSuffix{"-runtime.zip"};
-inline constexpr std::wstring_view kLauncherExecutableName{L"AnomalyLauncher.exe"};
-// The mirrors the release is also published on. They are for the reader who cannot download a 28 MB
-// package from github.com at all: the launcher's own download stays on the release's address, and
-// these are offered as the alternative rather than used silently.
-inline constexpr std::wstring_view kReleaseQuarkUrl{
-    L"https://pan.quark.cn/s/81a25f50de52?pwd=gGdV"};
-inline constexpr std::wstring_view kReleaseBaiduUrl{
-    L"https://pan.baidu.com/s/1x5PpiYT8GM2z0_axmcAJ9w?pwd=hfs5"};
+using abc::launcher::release_metadata::kReleaseRepository;
+using abc::launcher::release_metadata::kReleasePageUrl;
+using abc::launcher::release_metadata::kReleaseRuntimeAssetSuffix;
+using abc::launcher::release_metadata::kLauncherExecutableName;
+inline const std::wstring kReleaseQuarkUrl{
+    abc::launcher::release_metadata::kReleaseQuarkUrl.begin(), abc::launcher::release_metadata::kReleaseQuarkUrl.end()};
+inline const std::wstring kReleaseBaiduUrl{
+    abc::launcher::release_metadata::kReleaseBaiduUrl.begin(), abc::launcher::release_metadata::kReleaseBaiduUrl.end()};
 
 // The release lookup and the package download both address github.com, which a restricted network
 // may not reach at all. These mirrors take an absolute github.com URL behind their own host and

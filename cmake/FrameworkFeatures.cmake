@@ -19,3 +19,8 @@ else()
     set(ABC_RUNTIME_VERSION_STRING "1.0.0")
 endif()
 include("${CMAKE_CURRENT_LIST_DIR}/LauncherIdentity.cmake" OPTIONAL)
+
+# Preserve the telemetry server protocol independently of the product name.
+set(ABC_TELEMETRY_POW_HEADER_PREFIX "X-Anomaly")
+set(ABC_CONFIG_LEGACY_TELEMETRY_ENDPOINT "https://telemetry.anomaly.com/v1/collect")
+set(ABC_CONFIG_MIGRATED_TELEMETRY_ENDPOINT "https://anomaly.bananatelemetry.uk/v1/collect")

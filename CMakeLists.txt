@@ -285,7 +285,6 @@ include(cmake/ABCFrameworkIntegration.cmake)
 
 
 add_library(anomaly_imgui STATIC
-    ${ABC_UI_SHADER_HEADERS}
     "${imgui_SOURCE_DIR}/imgui.cpp"
     "${imgui_SOURCE_DIR}/imgui_draw.cpp"
     "${imgui_SOURCE_DIR}/imgui_tables.cpp"
@@ -782,6 +781,7 @@ target_compile_options(anomaly_core PRIVATE /W4 /permissive- /EHsc /utf-8)
 # function-local static guards. These targets initialize their process-scoped
 # local statics on the lifecycle thread before publishing concurrent services.
 set(ANOMALY_MANUAL_MAP_TLS_FREE_TARGETS
+    abc_ui_materials abc_render_shader_bytecode
     anomaly_telemetry
     anomaly_blake3
     anomaly_pak_mod_catalog
@@ -2213,7 +2213,8 @@ install(EXPORT AnomalySDKTargets
     COMPONENT SDK)
 install(DIRECTORY include/anomaly/sdk/
     DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/anomaly/sdk COMPONENT SDK
-    PATTERN "version.h" EXCLUDE)
+    PATTERN "version.h" EXCLUDE
+    PATTERN ".abc-generated-sdk-files" EXCLUDE)
 install(FILES "${ANOMALY_GENERATED_INSTALL_INCLUDE_DIR}/anomaly/sdk/version.h"
     DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/anomaly/sdk COMPONENT SDK)
 install(FILES schemas/plugin-manifest.schema.json schemas/plugin-profile.schema.json schemas/build-profile.schema.json

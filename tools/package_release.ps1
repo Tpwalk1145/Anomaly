@@ -9,6 +9,6 @@ param(
 )
 
 . (Join-Path $PSScriptRoot 'ABCFrameworkTools.ps1')
-$abcTool = Resolve-ABCFrameworkTool 'tools/package_release.ps1'
-& $abcTool -ProductRoot (Split-Path -Parent $PSScriptRoot) -BrandPrefix 'anomaly' -BrandPascal 'Anomaly' -BuildDirectory $BuildDirectory -Version $Version -OutputDirectory $OutputDirectory -Configuration $Configuration -AllowDirtySource:$AllowDirtySource
+$abcTool = Resolve-ABCFrameworkTool 'tools/package_release.ps1' -BuildDirectory $BuildDirectory
+& $abcTool -ProductRoot (Split-Path -Parent $PSScriptRoot) -BrandPrefix 'anomaly' -BrandPascal 'Anomaly' -BuildDirectory $BuildDirectory -Version $Version -OutputDirectory $OutputDirectory -Configuration $Configuration -AllowDirtySource:$AllowDirtySource -ReleaseVersionCacheVariable 'ANOMALY_RELEASE_VERSION'
 exit $LASTEXITCODE
